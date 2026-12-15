@@ -27,9 +27,9 @@ workflow DeepSomatic {
 		File bed
 		Int LowCoverage = 30
 		
-		Array[Pair[String, String]] filters = [
-			("LowCoverage", "DP < ~{LowCoverage}")
-		]
+		Map[String, String] filters = {
+			"LowCoverage": "DP < " + LowCoverage
+		}
 
 		String outputPath
 	}
